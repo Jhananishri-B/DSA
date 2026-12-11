@@ -17,7 +17,7 @@ class Solution {
         ListNode slow=head;
         while(fast.next!=null && fast.next.next!=null){
             slow=slow.next;
-            fast=fast.next.next;
+            fast=fast.next.next; // middle element finding
         }
         ListNode second=slow.next;
         slow.next=null; // disconnect from the left half, and right will be assigned to second
@@ -27,11 +27,11 @@ class Solution {
             ListNode nextNode=curr.next;
             curr.next=prev;
             prev=curr;
-            curr=nextNode;
+            curr=nextNode; // reversing the second half 
         }
         ListNode first=head;
         second=prev;
-        while(second!=null){
+        while(second!=null){  // merging them alternatively
             ListNode fn=first.next; // fn and sn to preserve the reaming elements of left and right, to avoid loss of nodes
             ListNode sn=second.next;
             first.next=second;

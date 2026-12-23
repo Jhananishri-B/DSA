@@ -12,12 +12,13 @@ class Solution {
     public ListNode reverseList(ListNode head) {
         ListNode prev=null;
         ListNode curr=head;
+        ListNode nextNode=new ListNode(-1);
         while(curr!=null){
-            ListNode nextNode=curr.next;
+            nextNode=curr.next;
             curr.next=prev;
             prev=curr;
-            curr=nextNode;            
+            curr=nextNode;
         }
-    return prev;    
+    return prev;   
     }
 }

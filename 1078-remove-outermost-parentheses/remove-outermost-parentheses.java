@@ -1,21 +1,21 @@
 class Solution {
     public String removeOuterParentheses(String s) {
-        int cnt=0;
         String ans="";
-    for(char x : s.toCharArray()){
-        if(x=='('){
-            if(cnt>0){
-                ans+=x;
+        int count=0;
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='('){
+                if(count>0){
+                    ans=ans+s.charAt(i);
+                }
+                count++;
             }
-            cnt++;
-        }
-        else{
-            cnt--;
-            if(cnt>0){
-                ans+=x;
+            else{
+                count--;
+                if(count>0){
+                    ans=ans+s.charAt(i);
+                }
             }
         }
-    }
-    return ans;
+        return ans;
     }
 }

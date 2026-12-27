@@ -1,0 +1,23 @@
+class Solution {
+    public int minOperations(String[] logs) {
+    int n=logs.length;
+    int count=0;
+    for(int i=0;i<n;i++){
+            if(logs[i].equals("../")){
+                if(count>0){ 
+                count--;
+                }
+            }
+            else if(logs[i].equals("./")){
+                count+=0;
+            }
+            else{
+               count++;
+            }
+        }   
+        if(count<0){
+            return 0;
+        }
+    return count; 
+    }
+}
